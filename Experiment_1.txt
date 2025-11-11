@@ -1,0 +1,61 @@
+import java.util.Scanner;
+
+public class AllInOne {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // ==============================
+        // 1️⃣ FACTORIAL OF A NUMBER
+        // ==============================
+        System.out.println("=== FACTORIAL OF A NUMBER ===");
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+        long fact = 1;
+        for (int i = 1; i <= n; i++) {
+            fact *= i;
+        }
+        System.out.println("Factorial of " + n + " is: " + fact);
+
+        // ==============================
+        // 2️⃣ SUM AND AVERAGE OF N NUMBERS
+        // ==============================
+        System.out.println("\n=== SUM AND AVERAGE OF N NUMBERS ===");
+        System.out.print("Enter how many numbers: ");
+        int count = sc.nextInt();
+
+        double sum = 0;
+        for (int i = 1; i <= count; i++) {
+            System.out.print("Enter number " + i + ": ");
+            double num = sc.nextDouble();
+            sum += num;
+        }
+        double avg = sum / count;
+
+        System.out.println("Sum = " + sum);
+        System.out.println("Average = " + avg);
+
+        // ==============================
+        // 3️⃣ FIRST 50 PRIME NUMBERS
+        // ==============================
+        System.out.println("\n=== FIRST 50 PRIME NUMBERS ===");
+        int num = 2;
+        int printed = 0;
+
+        while (printed < 50) {
+            boolean isPrime = true;
+            for (int i = 2; i <= num / 2; i++) {
+                if (num % i == 0) {
+                    isPrime = false;
+                    break;
+                }
+            }
+            if (isPrime) {
+                System.out.print(num + " ");
+                printed++;
+            }
+            num++;
+        }
+
+        System.out.println("\n\n=== END OF PROGRAM ===");
+    }
+}
